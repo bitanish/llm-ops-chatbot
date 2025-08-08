@@ -1,0 +1,64 @@
+                     +------------------+
+                     |   React Frontend |
+                     +--------+---------+
+                              |
+                              ▼
+                    +--------------------+
+                    |   FastAPI Backend   |
+                    +--+--------------+--+
+                       |              |
+     +-----------------+              +--------------------+
+     |                                                    |
+     ▼                                                    ▼
++------------+                                    +----------------+
+| Vector DB  | ← Indexed from PDFs                |   LLM Provider  |
+| (FAISS or  |                                    | (OpenAI, LLaMA) |
+| ChromaDB)  |                                    +----------------+
++------------+                                      ▲
+     ▲                                             |
+     |                                             |
+     +------------ Context via RAG ----------------+
+
+                +---------------------------+
+                | Prompt Logging & Tracking |
+                |  (PromptLayer or Custom)  |
+                +---------------------------+
+
+                +---------------------------+
+                | Monitoring & Analytics    |
+                | (e.g., latency, tokens)   |
+                +---------------------------+
+
+
+| Concept               | What You’ll Build                                                                                                       |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **RAG**               | Use a **Vector DB (FAISS/ChromaDB)** to search context from documents (PDFs, knowledge base), then feed that to the LLM |
+| **LLM Orchestration** | Use **LangChain** or **LlamaIndex** to wire together document ingestion, embedding, and querying                        |
+| **Prompt Tracking**   | Use **PromptLayer**, or custom logging to version and monitor prompts                                                   |
+| **Frontend**          | Build a **chat-style React UI** to interact with the bot                                                                |
+| **Monitoring**        | Track **latency, token usage, and hallucinations** using Prometheus + Grafana or custom logs                            |
+| **Deployment**        | Containerize the backend, run it locally or on AWS/GCP                                                                  |
+| **Security**          | Add rate limiting, API key protection, or user login (JWT)                                                              |
+
+
+llm-rag-chatbot/
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI entry
+│   │   ├── rag_pipeline.py      # RAG logic
+│   │   ├── embedding.py         # Load, embed docs
+│   │   ├── llm_client.py        # OpenAI or HuggingFace client
+│   │   └── prompt_logger.py     # Prompt logging/tracking
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   │   ├── components/ChatBox.jsx
+│   │   └── pages/Home.jsx
+│   └── package.json
+├── vector_db/
+│   └── index.faiss              # Your FAISS DB
+├── notebooks/
+│   └── ingest_docs.ipynb        # Convert + index docs
+├── monitoring/
+│   └── prometheus_config.yml
+└── README.md
